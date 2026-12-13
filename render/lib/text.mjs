@@ -8,17 +8,13 @@ const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'fonts
 const cache = new Map();
 
 export const FONTS = {
-  display: 'serif-italic-500',
-  displayStrong: 'serif-italic-600',
-  displayLight: 'serif-italic-400',
-  serif: 'serif-500',
-  serifStrong: 'serif-600',
-  sans: 'sans-500',
-  sansRegular: 'sans-400',
-  sansSemi: 'sans-600',
-  sansBold: 'sans-700',
-  mono: 'mono-400',
-  monoMedium: 'mono-500',
+  display: 'unbounded-900',
+  title: 'unbounded-700',
+  head: 'unbounded-500',
+  wide: 'unbounded-400',
+  body: 'onest-400',
+  bodyMed: 'onest-500',
+  bodySemi: 'onest-600',
 };
 
 function font(name) {
@@ -43,7 +39,7 @@ export function measure(text, face, size, tracking = 0) {
  * Path data for `text`. `anchor` is start | middle | end.
  * Returns { d, width }.
  */
-export function textPath(text, { x = 0, y = 0, face = 'sans', size = 16, tracking = 0, anchor = 'start' } = {}) {
+export function textPath(text, { x = 0, y = 0, face = 'body', size = 16, tracking = 0, anchor = 'start' } = {}) {
   const f = font(face);
   const width = measure(text, face, size, tracking);
   let cx = anchor === 'middle' ? x - width / 2 : anchor === 'end' ? x - width : x;
@@ -66,7 +62,7 @@ export function text(str, opts = {}, attrs = '') {
 }
 
 /** Individual glyph paths, for per-letter animation. */
-export function glyphs(str, { x = 0, y = 0, face = 'sans', size = 16, tracking = 0, anchor = 'start' } = {}) {
+export function glyphs(str, { x = 0, y = 0, face = 'body', size = 16, tracking = 0, anchor = 'start' } = {}) {
   const f = font(face);
   const width = measure(str, face, size, tracking);
   let cx = anchor === 'middle' ? x - width / 2 : anchor === 'end' ? x - width : x;

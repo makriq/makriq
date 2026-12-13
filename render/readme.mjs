@@ -29,27 +29,19 @@ function grid(items) {
 
 const HEAD = '<!-- Картинки рисует render/ в репозитории makriq/makriq. Правьте render/content.mjs, а не SVG. -->';
 
+const tiles = (b, keys) => grid(keys.map((k) => link(gh(PROJECTS[k].repo), pic(b, `tile-${k}`, projAlt(PROJECTS[k]), '49.5%'))));
+const orgBlock = (b, org) => link(gh(org), pic(b, `org-${org}`, `${org}: ${ORGS[org].tagline}`, '49.5%'));
+
 function profile() {
   const b = 'assets';
-  const featured = Object.entries(PROJECTS).filter(([, p]) => p.featured);
-  const orgs = Object.entries(ORGS);
+  const featured = Object.keys(PROJECTS).filter((k) => PROJECTS[k].featured);
   return `${HEAD}
 
 <p>${pic(b, 'hero', `${PROFILE.name}: ${PROFILE.tagline} ${PROFILE.sub}`)}</p>
 
-<p>${pic(b, 'label-work', 'Избранное')}</p>
+${tiles(b, featured)}
 
-${grid(featured.map(([k, p]) => link(gh(p.repo), pic(b, `card-${k}`, projAlt(p), '49.5%'))))}
-
-<p>${pic(b, 'label-year', 'Ритм')}</p>
-
-<p>${pic(b, 'year', 'Год в коммитах: каждый день года как луч на кольце')}</p>
-
-<p>${pic(b, 'label-orgs', 'Организации')}</p>
-
-${grid(orgs.map(([org, o]) => link(gh(org), pic(b, `tab-${org}`, `${org}: ${o.tagline}`, '49.5%'))))}
-
-<p>${pic(b, 'footer', 'Обновляется каждое утро')}</p>
+${grid(Object.keys(ORGS).map((o) => orgBlock(b, o)))}
 `;
 }
 
@@ -57,27 +49,12 @@ function org(name) {
   const o = ORGS[name];
   const b = RAW;
   const parts = [HEAD, `<p>${pic(b, `hero-${name}`, `${name}: ${o.tagline} ${o.sub}`)}</p>`];
-  let familyLabel = 'label-family1';
-  if (o.projects.length) {
-    parts.push(`<p>${pic(b, 'label-projects', 'Проекты')}</p>`);
-    for (const k of o.projects) {
-      const p = PROJECTS[k];
-      parts.push(`<p>${link(gh(p.repo), pic(b, `wide-${k}`, projAlt(p)))}</p>`);
-    }
-    familyLabel = 'label-family';
-  }
-  if (name === 'makriq-nix') {
-    parts.push(`<p>${pic(b, 'spec-nix', 'Из чего собраны машины')}</p>`);
-    familyLabel = 'label-family';
-  }
-  if (name === 'makriq-archive') {
-    parts.push('<p>Репозитории здесь закрыты и переведены в режим только для чтения.</p>');
-  }
+  if (o.projects.length) parts.push(tiles(b, o.projects));
   const family = [
-    link(gh(USER), pic(b, 'tab-makriq', 'makriq: автор', '49.5%')),
-    ...Object.keys(ORGS).filter((x) => x !== name).map((x) => link(gh(x), pic(b, `tab-${x}`, `${x}: ${ORGS[x].tagline}`, '49.5%'))),
+    link(gh(USER), pic(b, 'org-makriq', `${USER}: ${PROFILE.tagline}`, '49.5%')),
+    ...Object.keys(ORGS).filter((x) => x !== name).map((x) => orgBlock(b, x)),
   ];
-  parts.push(`<p>${pic(b, familyLabel, 'Соседи')}</p>`, grid(family), `<p>${pic(b, 'footer', 'Обновляется каждое утро')}</p>`);
+  parts.push(grid(family));
   return `${parts.join('\n\n')}\n`;
 }
 

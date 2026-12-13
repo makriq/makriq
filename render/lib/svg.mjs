@@ -1,27 +1,37 @@
-// Palette, document wrapper and small geometry helpers.
+// Paper, inks and the document wrapper. The look is a risograph print:
+// flat spot colours that overprint, a little misregistration, speckled ink.
+
+// Riso ink colours, close to the real drums.
+export const INK = {
+  blue: '#0078BF',
+  pink: '#FF48B0',
+  yellow: '#FFE800',
+  red: '#F15060',
+  orange: '#FF6C2F',
+  green: '#00A95C',
+  teal: '#00838A',
+  aqua: '#5EC8E5',
+  violet: '#765BA7',
+  sunflower: '#FFB511',
+  grey: '#A39E97',
+  black: '#2B2A29',
+};
 
 export const THEMES = {
-  dark: {
-    name: 'dark',
-    bg: '#0F1013', bg2: '#15171B', surface: '#181A1F', raise: '#1E2026',
-    line: '#272A31', line2: '#363A43',
-    ink: '#EEE8DD', ink2: '#BDB6AA', muted: '#878074', faint: '#4E4A43',
-    grain: 0.075,
-    accent: {
-      ember: '#EBA65B', sea: '#5CC8B4', vermilion: '#F06A47', ochre: '#E8B84A',
-      cobalt: '#7C97F5', ice: '#A3B6FF', sepia: '#C7AE84', rose: '#E58FA8',
-    },
-  },
   light: {
     name: 'light',
-    bg: '#FBF9F4', bg2: '#F4F0E7', surface: '#F7F3EB', raise: '#FFFFFF',
-    line: '#E7E0D3', line2: '#D5CCBB',
-    ink: '#1B1916', ink2: '#48433B', muted: '#857D70', faint: '#C4BBAC',
-    grain: 0.06,
-    accent: {
-      ember: '#B8691B', sea: '#0E8573', vermilion: '#CC4422', ochre: '#B9840F',
-      cobalt: '#2F55D4', ice: '#4660D8', sepia: '#8A6E45', rose: '#B8456A',
-    },
+    paper: '#F4F0E8',
+    ink: '#22201E', ink2: '#55504A', muted: '#8E877D', rule: '#DED7CA',
+    blend: 'multiply',
+    tone: (k) => INK[k],
+  },
+  dark: {
+    name: 'dark',
+    paper: '#17181B',
+    ink: '#F2EDE4', ink2: '#B9B3A9', muted: '#7D786F', rule: '#2C2D31',
+    blend: 'screen',
+    // Black ink on black paper would vanish: print it in paper white instead.
+    tone: (k) => ({ black: '#E9E3D8', teal: '#16A2AA', violet: '#9479C9' })[k] ?? INK[k],
   },
 };
 
@@ -30,7 +40,12 @@ export const r = (n, p = 1) => {
   return Math.round(n * k) / k;
 };
 
-/** Deterministic PRNG so the art is stable between runs unless data changes. */
+export function hash(str) {
+  let h = 2166136261;
+  for (const c of str) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0;
+  return h;
+}
+
 export function rng(seed = 1) {
   let s = seed >>> 0 || 1;
   return () => {
@@ -41,27 +56,57 @@ export function rng(seed = 1) {
   };
 }
 
-export function hash(str) {
-  let h = 2166136261;
-  for (const c of str) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0;
-  return h;
-}
-
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Film grain + soft vignette used by every panel. */
-export function grainDefs(id, t, { freq = 0.85, opacity } = {}) {
-  return `
-  <filter id="${id}" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse">
-    <feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="2" seed="7" stitchTiles="stitch" result="n"/>
-    <feColorMatrix in="n" type="matrix" values="0 0 0 0 ${t.name === 'dark' ? 1 : 0}  0 0 0 0 ${t.name === 'dark' ? 1 : 0}  0 0 0 0 ${t.name === 'dark' ? 1 : 0}  0 0 0 ${opacity ?? t.grain} 0"/>
-  </filter>`;
+/** Speckled, slightly ragged ink. Applied to ink layers, never to small text. */
+export function inkFilter(id, seed = 3) {
+  return `<filter id="${id}" x="-2%" y="-2%" width="104%" height="104%">
+  <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="${seed}" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -30 0 0 0 23.4" result="m"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="${seed + 1}" result="w"/>
+  <feDisplacementMap in="SourceGraphic" in2="w" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feComposite in="d" in2="m" operator="in"/>
+</filter>`;
 }
 
 /**
- * Full SVG document. Animations live in CSS; reduced-motion viewers get the
- * resting frame, which is also what static renderers draw.
+ * One pass through the press: everything in `body` is printed in one ink,
+ * nudged off register by a stable few pixels.
  */
+export function layer(t, ink, body, { seed = '', filter = 'ink', blend = t.blend, cls = '' } = {}) {
+  const h = hash(`${ink}${seed}`);
+  const dx = r(((h & 0xff) / 255 - 0.5) * 5);
+  const dy = r((((h >> 8) & 0xff) / 255 - 0.5) * 5);
+  const fill = ink.startsWith('#') ? ink : t.tone(ink);
+  return `<g${cls ? ` class="${cls}"` : ''} transform="translate(${dx} ${dy})" style="mix-blend-mode:${blend}"><g fill="${fill}"${filter ? ` filter="url(#${filter})"` : ''}>${body}</g></g>`;
+}
+
+/**
+ * Halftone: a grid of dots whose radius comes from `size(x, y)` (0..1).
+ * Rotated screens are what make riso halftones look like riso.
+ */
+export function halftone({ x, y, w, h, step = 12, angle = 15, size }) {
+  const a = (angle * Math.PI) / 180;
+  const ca = Math.cos(a);
+  const sa = Math.sin(a);
+  const cx = x + w / 2;
+  const cy = y + h / 2;
+  const R = Math.hypot(w, h) / 2;
+  let d = '';
+  for (let u = -R; u <= R; u += step) {
+    for (let v = -R; v <= R; v += step) {
+      const px = cx + u * ca - v * sa;
+      const py = cy + u * sa + v * ca;
+      if (px < x || px > x + w || py < y || py > y + h) continue;
+      const k = size(px, py);
+      if (k <= 0.04) continue;
+      const rr = r((Math.min(1, k) * step) / 1.6, 1);
+      d += `M${r(px - rr)} ${r(py)}a${rr} ${rr} 0 1 0 ${r(rr * 2)} 0a${rr} ${rr} 0 1 0 ${-r(rr * 2)} 0`;
+    }
+  }
+  return `<path d="${d}"/>`;
+}
+
 export function doc({ w, h, title, desc = '', defs = '', css = '', body }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" role="img" aria-labelledby="t d">
 <title id="t">${esc(title)}</title>
@@ -76,22 +121,16 @@ ${body}
 `;
 }
 
-/** Rounded panel with border, grain and an optional glow. */
-export function panel({ w, h, t, id, radius = 28, glow = null, fill }) {
-  const defs = `${grainDefs(`${id}-grain`, t)}
-  <clipPath id="${id}-clip"><rect width="${w}" height="${h}" rx="${radius}"/></clipPath>
-  ${glow ? glow.map((g, i) => `<radialGradient id="${id}-glow${i}" cx="${g.cx}" cy="${g.cy}" r="${g.r}" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="${g.color}" stop-opacity="${g.o}"/>
-    <stop offset="1" stop-color="${g.color}" stop-opacity="0"/>
-  </radialGradient>`).join('') : ''}`;
-  const under = `<rect width="${w}" height="${h}" rx="${radius}" fill="${fill ?? t.bg}"/>
-  ${glow ? glow.map((g, i) => `<rect width="${w}" height="${h}" fill="url(#${id}-glow${i})" ${g.cls ? `class="${g.cls}"` : ''}/>`).join('') : ''}`;
-  const over = `<rect width="${w}" height="${h}" filter="url(#${id}-grain)" style="mix-blend-mode:${t.name === 'dark' ? 'screen' : 'multiply'}"/>`;
-  const border = `<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="${radius - 0.5}" stroke="${t.line}"/>`;
-  return { defs, under, over, border, clip: `url(#${id}-clip)` };
+/** A sheet of paper with clipped contents. */
+export function sheet({ w, h, t, id, fill = t.paper, radius = 18 }) {
+  return {
+    defs: `<clipPath id="${id}-clip"><rect width="${w}" height="${h}" rx="${radius}"/></clipPath>`,
+    open: `<g clip-path="url(#${id}-clip)"><rect width="${w}" height="${h}" fill="${fill}"/><g style="isolation:isolate">`,
+    close: '</g></g>',
+  };
 }
 
-/** Five-point star path centred at (cx, cy). The fonts have no ★ glyph. */
+/** Five-point star; the fonts have no ★. */
 export function star(cx, cy, R, inner = 0.45) {
   let d = '';
   for (let i = 0; i < 10; i++) {
@@ -102,26 +141,13 @@ export function star(cx, cy, R, inner = 0.45) {
   return `${d}Z`;
 }
 
-/** Smooth path through points (Catmull-Rom → cubic Bézier). */
-export function smooth(pts, closed = false, k = 1) {
-  if (pts.length < 2) return '';
-  const P = closed ? [pts[pts.length - 1], ...pts, pts[0], pts[1]] : [pts[0], ...pts, pts[pts.length - 1]];
-  let d = `M${r(P[1][0], 2)} ${r(P[1][1], 2)}`;
-  for (let i = 1; i < P.length - 2; i++) {
-    const [p0, p1, p2, p3] = [P[i - 1], P[i], P[i + 1], P[i + 2]];
-    const c1 = [p1[0] + ((p2[0] - p0[0]) / 6) * k, p1[1] + ((p2[1] - p0[1]) / 6) * k];
-    const c2 = [p2[0] - ((p3[0] - p1[0]) / 6) * k, p2[1] - ((p3[1] - p1[1]) / 6) * k];
-    d += `C${r(c1[0], 2)} ${r(c1[1], 2)} ${r(c2[0], 2)} ${r(c2[1], 2)} ${r(p2[0], 2)} ${r(p2[1], 2)}`;
+export function polygon(cx, cy, R, n, rot = -90) {
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const a = ((rot + (360 / n) * i) * Math.PI) / 180;
+    d += `${i ? 'L' : 'M'}${r(cx + R * Math.cos(a), 2)} ${r(cy + R * Math.sin(a), 2)}`;
   }
-  return closed ? `${d}Z` : d;
-}
-
-const RU_MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-export const RU_MONTHS_SHORT = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
-
-export function ruDate(iso) {
-  const d = new Date(iso);
-  return `${d.getUTCDate()} ${RU_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  return `${d}Z`;
 }
 
 export function plural(n, one, few, many) {
@@ -133,7 +159,6 @@ export function plural(n, one, few, many) {
   return many;
 }
 
-/** "3 дня назад", "сегодня", … relative to `now`. */
 export function ago(iso, now) {
   const days = Math.floor((now - new Date(iso)) / 86400000);
   if (days <= 0) return 'сегодня';
@@ -145,5 +170,5 @@ export function ago(iso, now) {
   return `${y} ${plural(y, 'год', 'года', 'лет')} назад`;
 }
 
-/** 2252 → "2 252", Russian style. Mono and sans faces only have U+00A0; the serif has a thin space. */
-export const num = (n, sep = ' ') => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+/** 2252 → "2 252" with a no-break space. */
+export const num = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');

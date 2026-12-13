@@ -4,9 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { THEMES } from './lib/svg.mjs';
-import { PROJECTS, ORGS } from './content.mjs';
+import { PROJECTS } from './content.mjs';
 import { load } from './data.mjs';
-import { card } from './scenes/card.mjs';
+import { tile } from './scenes/tile.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(here, '..', 'assets');
@@ -22,19 +22,13 @@ const add = (name, fn) => {
 };
 
 for (const [key, p] of Object.entries(PROJECTS)) {
-  const d = data.repos?.[key];
-  if (p.featured) add(`card-${key}`, (t) => card({ t, key, p, d, now, size: 'half' }));
-  if (Object.values(ORGS).some((o) => o.projects.includes(key))) add(`wide-${key}`, (t) => card({ t, key, p, d, now, size: 'wide' }));
+  add(`tile-${key}`, (t) => tile({ t, key, p, d: data.repos?.[key], now }));
 }
 
-let scenes = [];
-try {
-  scenes = (await import('./scenes/index.mjs')).default;
-} catch (e) {
-  if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e;
-}
+const scenes = (await import('./scenes/index.mjs')).default;
 for (const [name, fn] of scenes) add(name, (t) => fn({ t, data, now }));
 
+if (!only) fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 let bytes = 0;
 for (const [name, fn] of jobs) {
