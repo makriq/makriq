@@ -1,13 +1,13 @@
 {
- "at": "2026-12-13T20:09:10.369Z",
+ "at": "2026-12-13T20:24:58.231Z",
  "repos": {
-  "petrovich-assistant": {
+  "kobra-os": {
    "stars": 0,
    "forks": 0,
-   "pushed": "2026-12-13T20:00:14Z",
-   "release": "v0.3.20",
-   "released": "2026-12-12T07:19:23Z",
-   "downloads": 99
+   "pushed": "2026-12-13T19:51:37Z",
+   "release": null,
+   "released": null,
+   "downloads": 0
   },
   "qwdtt": {
    "stars": 10,
@@ -15,7 +15,7 @@
    "pushed": "2026-12-08T19:59:27Z",
    "release": "v1.5.1",
    "released": "2026-12-08T10:55:15Z",
-   "downloads": 901
+   "downloads": 902
   },
   "vimium-c-screenshots": {
    "stars": 0,
@@ -25,13 +25,13 @@
    "released": "2026-11-22T11:16:45Z",
    "downloads": 6
   },
-  "kobra-os": {
+  "petrovich-assistant": {
    "stars": 0,
    "forks": 0,
-   "pushed": "2026-12-13T19:51:37Z",
-   "release": null,
-   "released": null,
-   "downloads": 0
+   "pushed": "2026-12-13T20:11:40Z",
+   "release": "v0.3.21",
+   "released": "2026-12-13T20:16:32Z",
+   "downloads": 99
   },
   "iris": {
    "stars": 1,
@@ -41,6 +41,14 @@
    "released": "2026-12-09T16:30:37Z",
    "downloads": 19
   },
+  "FlClashM": {
+   "stars": 31,
+   "forks": 0,
+   "pushed": "2026-12-13T20:17:10Z",
+   "release": "v1.0.0-pre3",
+   "released": "2026-11-23T14:01:17Z",
+   "downloads": 2253
+  },
   "FlClash": {
    "stars": 1,
    "forks": 0,
@@ -48,32 +56,24 @@
    "release": "v0.9.25",
    "released": "2026-10-29T07:08:46Z",
    "downloads": 684
-  },
-  "FlClashM": {
-   "stars": 31,
-   "forks": 0,
-   "pushed": "2026-12-13T20:00:14Z",
-   "release": "v1.0.0-pre3",
-   "released": "2026-11-23T14:01:17Z",
-   "downloads": 2253
   }
  },
  "orgs": {
   "makriq-nix": {
    "publicRepos": 1
   },
-  "makriq-archive": {
-   "publicRepos": 1
+  "makriq-org": {
+   "publicRepos": 5
   },
   "makriq-fun": {
    "publicRepos": 5
   },
-  "makriq-org": {
-   "publicRepos": 5
+  "makriq-archive": {
+   "publicRepos": 1
   }
  },
  "calendar": {
-  "total": 1054,
+  "total": 1070,
   "days": [
    {
     "date": "2025-12-14",
@@ -1897,7 +1897,7 @@
    },
    {
     "date": "2026-12-13",
-    "n": 22,
+    "n": 38,
     "wd": 0
    }
   ]

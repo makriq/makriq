@@ -58,27 +58,36 @@ export function rng(seed = 1) {
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Speckled, slightly ragged ink. Applied to ink layers, never to small text. */
-export function inkFilter(id, seed = 3) {
-  return `<filter id="${id}" x="-2%" y="-2%" width="104%" height="104%">
-  <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="${seed}" result="n"/>
-  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -30 0 0 0 23.4" result="m"/>
-  <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="${seed + 1}" result="w"/>
-  <feDisplacementMap in="SourceGraphic" in2="w" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
-  <feComposite in="d" in2="m" operator="in"/>
-</filter>`;
+/**
+ * Ink speckle: tiny dots of paper colour scattered over the print, as if the
+ * drum skipped. A static pattern, so it costs nothing while things move.
+ */
+export function speckle(id, color, seed = 3) {
+  const rand = rng(seed * 7919 + 17);
+  const S = 260;
+  let d = '';
+  for (let i = 0; i < 150; i++) {
+    const x = r(rand() * S);
+    const y = r(rand() * S);
+    const rr = r(0.5 + rand() * rand() * 1.4, 2);
+    d += `M${r(x - rr, 2)} ${y}a${rr} ${rr} 0 1 0 ${r(rr * 2, 2)} 0a${rr} ${rr} 0 1 0 ${-r(rr * 2, 2)} 0`;
+  }
+  return {
+    def: `<pattern id="${id}" width="${S}" height="${S}" patternUnits="userSpaceOnUse"><path d="${d}" fill="${color}"/></pattern>`,
+    over: (w, h) => `<rect width="${w}" height="${h}" fill="url(#${id})"/>`,
+  };
 }
 
 /**
  * One pass through the press: everything in `body` is printed in one ink,
  * nudged off register by a stable few pixels.
  */
-export function layer(t, ink, body, { seed = '', filter = 'ink', blend = t.blend, cls = '' } = {}) {
+export function layer(t, ink, body, { seed = '', blend = t.blend } = {}) {
   const h = hash(`${ink}${seed}`);
   const dx = r(((h & 0xff) / 255 - 0.5) * 5);
   const dy = r((((h >> 8) & 0xff) / 255 - 0.5) * 5);
   const fill = ink.startsWith('#') ? ink : t.tone(ink);
-  return `<g${cls ? ` class="${cls}"` : ''} transform="translate(${dx} ${dy})" style="mix-blend-mode:${blend}"><g fill="${fill}"${filter ? ` filter="url(#${filter})"` : ''}>${body}</g></g>`;
+  return `<g transform="translate(${dx} ${dy})" style="mix-blend-mode:${blend}" fill="${fill}">${body}</g>`;
 }
 
 /**

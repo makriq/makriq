@@ -1,5 +1,5 @@
 // Project tiles (two-up) and organisation tiles (solid ink blocks).
-import { doc, sheet, layer, inkFilter, star, num, plural, ago, INK } from '../lib/svg.mjs';
+import { doc, sheet, layer, speckle, star, num, plural, ago, INK } from '../lib/svg.mjs';
 import { text, wrap, measure } from '../lib/text.mjs';
 import { ART, MOTIF } from './art.mjs';
 import { PROFILE } from '../content.mjs';
@@ -48,7 +48,8 @@ export function tile({ t, key, p, d, now }) {
   const id = `t${key.replace(/[^a-z0-9]/gi, '').slice(0, 6)}`;
   const s = sheet({ w: W, h: H, t, id });
   const [A, B] = p.inks;
-  const art = ART[p.art]();
+  const art = ART[p.art](false);
+  const sp = speckle(`${id}-sp`, t.paper, key.length);
   const org = p.repo.split('/')[0];
   let ts = 58;
   while (measure(p.title, 'title', ts) > 400) ts -= 2;
@@ -57,8 +58,9 @@ export function tile({ t, key, p, d, now }) {
 
   const body = `
   ${s.open}
-    ${layer(t, B, `<g transform="${at}">${art.b}</g>`, { seed: `${id}b`, filter: `${id}-ink` })}
-    ${layer(t, A, `<g transform="${at}">${art.a}</g>`, { seed: `${id}a`, filter: `${id}-ink` })}
+    ${layer(t, B, `<g transform="${at}">${art.b}</g>`, { seed: `${id}b` })}
+    ${layer(t, A, `<g transform="${at}">${art.a}</g>`, { seed: `${id}a` })}
+    ${sp.over(W, 320)}
     ${text(`${org} · ${p.kind}`, { x: 56, y: 78, face: 'bodyMed', size: 26 }, `fill="${t.muted}"`)}
     ${text(p.title, { x: 54, y: 166, face: 'title', size: ts }, `fill="${t.ink}"`)}
     ${lines.map((l, i) => text(l, { x: 56, y: 330 + i * 40, face: 'body', size: 30 }, `fill="${t.ink2}"`)).join('')}
@@ -69,7 +71,7 @@ export function tile({ t, key, p, d, now }) {
     w: W, h: H,
     title: `${p.title}: ${p.line}`,
     desc: p.repo,
-    defs: `${s.defs}${inkFilter(`${id}-ink`, (key.length * 7) % 50)}`,
+    defs: `${s.defs}${sp.def}`,
     body,
   });
 }
@@ -81,19 +83,21 @@ export function block({ t, id, name, word, line, stock, ink, motif }) {
   const W = 800;
   const H = 300;
   const s = sheet({ w: W, h: H, t, id, fill: INK[stock] });
-  const m = MOTIF[motif]();
+  const m = MOTIF[motif](true);
+  const sp = speckle(`${id}-sp`, '#F4F0E8', id.length + 5);
   const fg = ON[stock];
   let ws = 96;
   while (measure(word, 'display', ws) > 470) ws -= 4;
   const at = 'translate(566 -4) scale(.56)';
   const body = `
   ${s.open}
-    ${layer(t, INK[ink] ?? ink, `<g transform="${at}">${m.b}${m.a}</g>`, { seed: id, filter: `${id}-ink`, blend: 'multiply' })}
+    ${layer(t, INK[ink] ?? ink, `<g transform="${at}">${m.b}${m.a}</g>`, { seed: id, blend: 'multiply' })}
+    ${sp.over(W, H)}
     ${text(name, { x: 48, y: 70, face: 'head', size: 26 }, `fill="${fg}"`)}
     ${text(word, { x: 44, y: 196, face: 'display', size: ws }, `fill="${fg}"`)}
     ${text(line, { x: 48, y: 254, face: 'bodyMed', size: 28 }, `fill="${fg}" fill-opacity=".86"`)}
   ${s.close}`;
-  return doc({ w: W, h: H, title: `${name}: ${line}`, defs: `${s.defs}${inkFilter(`${id}-ink`, 9)}`, body });
+  return doc({ w: W, h: H, title: `${name}: ${line}`, defs: `${s.defs}${sp.def}`, body });
 }
 
 export const orgBlock = (org, o) => ({ t }) => block({
