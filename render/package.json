@@ -1,0 +1,7 @@
+{
+  "name": "makriq-profile-render",
+  "private": true,
+  "type": "module",
+  "scripts": { "render": "node render.mjs" },
+  "dependencies": { "opentype.js": "1.3.4" }
+}

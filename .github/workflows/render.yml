@@ -1,0 +1,43 @@
+name: render
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # 06:17 по Москве
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'render/**'
+      - '!render/snapshot.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: render/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: render
+      - run: node render.mjs && node readme.mjs
+        working-directory: render
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit changes
+        run: |
+          git add -A assets README.md render/snapshot.json
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'render: refresh images'
+          git push
