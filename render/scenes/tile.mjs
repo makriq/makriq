@@ -36,15 +36,15 @@ function factRow(items, x, y, t, starInk) {
       s += `<path d="${star(cx + 11, y - 9, 12)}" fill="${starInk}"/>`;
       cx += 30;
     }
-    s += text(it.label, { x: cx, y, face: 'bodyMed', size: 24 }, `fill="${t.ink}"`);
-    cx += measure(it.label, 'bodyMed', 24);
+    s += text(it.label, { x: cx, y, face: 'bodyMed', size: 26 }, `fill="${t.ink}"`);
+    cx += measure(it.label, 'bodyMed', 26);
   });
   return s;
 }
 
 export function tile({ t, key, p, d, now }) {
   const W = 800;
-  const H = 500;
+  const H = 520;
   const id = `t${key.replace(/[^a-z0-9]/gi, '').slice(0, 6)}`;
   const s = sheet({ w: W, h: H, t, id });
   const [A, B] = p.inks;
@@ -52,17 +52,17 @@ export function tile({ t, key, p, d, now }) {
   const org = p.repo.split('/')[0];
   let ts = 58;
   while (measure(p.title, 'title', ts) > 400) ts -= 2;
-  const lines = clamp(wrap(p.line, 'body', 27, 690), 3, 'body', 27, 690);
+  const lines = clamp(wrap(p.line, 'body', 30, 690), 3, 'body', 30, 690);
   const at = 'translate(498 30) scale(.86)';
 
   const body = `
   ${s.open}
     ${layer(t, B, `<g transform="${at}">${art.b}</g>`, { seed: `${id}b`, filter: `${id}-ink` })}
     ${layer(t, A, `<g transform="${at}">${art.a}</g>`, { seed: `${id}a`, filter: `${id}-ink` })}
-    ${text(`${org} · ${p.kind}`, { x: 56, y: 78, face: 'bodyMed', size: 24 }, `fill="${t.muted}"`)}
-    ${text(p.title, { x: 54, y: 162, face: 'title', size: ts }, `fill="${t.ink}"`)}
-    ${lines.map((l, i) => text(l, { x: 56, y: 316 + i * 38, face: 'body', size: 27 }, `fill="${t.ink2}"`)).join('')}
-    ${factRow(facts(d, now), 56, 454, t, t.tone(A))}
+    ${text(`${org} · ${p.kind}`, { x: 56, y: 78, face: 'bodyMed', size: 26 }, `fill="${t.muted}"`)}
+    ${text(p.title, { x: 54, y: 166, face: 'title', size: ts }, `fill="${t.ink}"`)}
+    ${lines.map((l, i) => text(l, { x: 56, y: 330 + i * 40, face: 'body', size: 30 }, `fill="${t.ink2}"`)).join('')}
+    ${factRow(facts(d, now), 56, 476, t, t.tone(A))}
   ${s.close}`;
 
   return doc({
@@ -89,21 +89,21 @@ export function block({ t, id, name, word, line, stock, ink, motif }) {
   const body = `
   ${s.open}
     ${layer(t, INK[ink] ?? ink, `<g transform="${at}">${m.b}${m.a}</g>`, { seed: id, filter: `${id}-ink`, blend: 'multiply' })}
-    ${text(name, { x: 48, y: 70, face: 'head', size: 24 }, `fill="${fg}"`)}
+    ${text(name, { x: 48, y: 70, face: 'head', size: 26 }, `fill="${fg}"`)}
     ${text(word, { x: 44, y: 196, face: 'display', size: ws }, `fill="${fg}"`)}
-    ${text(line, { x: 48, y: 252, face: 'bodyMed', size: 26 }, `fill="${fg}" fill-opacity=".86"`)}
+    ${text(line, { x: 48, y: 254, face: 'bodyMed', size: 28 }, `fill="${fg}" fill-opacity=".86"`)}
   ${s.close}`;
   return doc({ w: W, h: H, title: `${name}: ${line}`, defs: `${s.defs}${inkFilter(`${id}-ink`, 9)}`, body });
 }
 
 export const orgBlock = (org, o) => ({ t }) => block({
-  t, id: `b${org.slice(7, 10)}`, name: org, word: o.word, line: o.tagline,
+  t, id: `b${org.slice(7, 10)}`, name: org, word: o.word, line: o.short,
   stock: o.inks[0] === 'black' ? 'grey' : o.inks[0],
   ink: o.inks[0] === 'black' ? '#6F6A63' : o.inks[1],
   motif: o.motif,
 });
 
 export const profileBlock = ({ t }) => block({
-  t, id: 'bme', name: 'профиль', word: PROFILE.name, line: PROFILE.tagline,
+  t, id: 'bme', name: 'профиль', word: PROFILE.name, line: PROFILE.kicker,
   stock: 'yellow', ink: 'pink', motif: 'dot',
 });
