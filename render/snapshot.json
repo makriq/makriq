@@ -1,10 +1,26 @@
 {
- "at": "2026-12-24T10:25:19.329Z",
+ "at": "2026-12-25T10:35:34.904Z",
  "repos": {
   "kobra-os": {
    "stars": 1,
    "forks": 0,
-   "pushed": "2026-12-22T09:42:30Z",
+   "pushed": "2026-12-24T15:42:26Z",
+   "release": null,
+   "released": null,
+   "downloads": 0
+  },
+  "qwdtt": {
+   "stars": 10,
+   "forks": 1,
+   "pushed": "2026-12-08T19:59:27Z",
+   "release": "v1.5.1",
+   "released": "2026-12-08T10:55:15Z",
+   "downloads": 991
+  },
+  "vimium-c-screenshots": {
+   "stars": 0,
+   "forks": 0,
+   "pushed": "2026-12-14T05:53:55Z",
    "release": null,
    "released": null,
    "downloads": 0
@@ -17,22 +33,6 @@
    "released": "2026-12-09T16:30:37Z",
    "downloads": 21
   },
-  "vimium-c-screenshots": {
-   "stars": 0,
-   "forks": 0,
-   "pushed": "2026-12-14T05:53:55Z",
-   "release": null,
-   "released": null,
-   "downloads": 0
-  },
-  "qwdtt": {
-   "stars": 10,
-   "forks": 1,
-   "pushed": "2026-12-08T19:59:27Z",
-   "release": "v1.5.1",
-   "released": "2026-12-08T10:55:15Z",
-   "downloads": 986
-  },
   "petrovich-assistant": {
    "stars": 1,
    "forks": 0,
@@ -44,7 +44,7 @@
   "FlClash": {
    "stars": 1,
    "forks": 0,
-   "pushed": "2026-10-29T06:51:35Z",
+   "pushed": "2026-12-24T14:55:29Z",
    "release": "v0.9.25",
    "released": "2026-10-29T07:08:46Z",
    "downloads": 684
@@ -52,28 +52,28 @@
   "FlClashM": {
    "stars": 32,
    "forks": 0,
-   "pushed": "2026-12-24T10:22:41Z",
+   "pushed": "2026-12-25T09:45:49Z",
    "release": "v1.0.0-pre3",
    "released": "2026-11-23T14:01:17Z",
-   "downloads": 2336
+   "downloads": 2349
   }
  },
  "orgs": {
-  "makriq-fun": {
-   "publicRepos": 6
-  },
-  "makriq-nix": {
-   "publicRepos": 1
-  },
   "makriq-archive": {
    "publicRepos": 1
   },
   "makriq-org": {
    "publicRepos": 5
+  },
+  "makriq-nix": {
+   "publicRepos": 1
+  },
+  "makriq-fun": {
+   "publicRepos": 6
   }
  },
  "calendar": {
-  "total": 947,
+  "total": 957,
   "days": [
    {
     "date": "2025-12-21",
@@ -1917,8 +1917,13 @@
    },
    {
     "date": "2026-12-24",
-    "n": 4,
+    "n": 13,
     "wd": 4
+   },
+   {
+    "date": "2026-12-25",
+    "n": 1,
+    "wd": 5
    }
   ]
  }
