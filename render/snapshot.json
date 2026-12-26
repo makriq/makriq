@@ -1,29 +1,13 @@
 {
- "at": "2026-12-25T10:35:34.904Z",
+ "at": "2026-12-26T10:01:33.729Z",
  "repos": {
-  "kobra-os": {
-   "stars": 1,
-   "forks": 0,
-   "pushed": "2026-12-24T15:42:26Z",
-   "release": null,
-   "released": null,
-   "downloads": 0
-  },
   "qwdtt": {
    "stars": 10,
    "forks": 1,
    "pushed": "2026-12-08T19:59:27Z",
    "release": "v1.5.1",
    "released": "2026-12-08T10:55:15Z",
-   "downloads": 991
-  },
-  "vimium-c-screenshots": {
-   "stars": 0,
-   "forks": 0,
-   "pushed": "2026-12-14T05:53:55Z",
-   "release": null,
-   "released": null,
-   "downloads": 0
+   "downloads": 996
   },
   "iris": {
    "stars": 1,
@@ -33,39 +17,55 @@
    "released": "2026-12-09T16:30:37Z",
    "downloads": 21
   },
+  "vimium-c-screenshots": {
+   "stars": 0,
+   "forks": 0,
+   "pushed": "2026-12-14T05:53:55Z",
+   "release": null,
+   "released": null,
+   "downloads": 0
+  },
+  "kobra-os": {
+   "stars": 1,
+   "forks": 0,
+   "pushed": "2026-12-24T15:42:26Z",
+   "release": null,
+   "released": null,
+   "downloads": 0
+  },
   "petrovich-assistant": {
    "stars": 1,
    "forks": 0,
-   "pushed": "2026-12-22T16:19:56Z",
+   "pushed": "2026-12-25T20:34:30Z",
    "release": "v0.4.5",
    "released": "2026-12-22T16:26:19Z",
    "downloads": 140
   },
-  "FlClash": {
-   "stars": 1,
-   "forks": 0,
-   "pushed": "2026-12-24T14:55:29Z",
-   "release": "v0.9.25",
-   "released": "2026-10-29T07:08:46Z",
-   "downloads": 684
-  },
   "FlClashM": {
    "stars": 32,
    "forks": 0,
-   "pushed": "2026-12-25T09:45:49Z",
+   "pushed": "2026-12-26T09:40:56Z",
    "release": "v1.0.0-pre3",
    "released": "2026-11-23T14:01:17Z",
-   "downloads": 2349
+   "downloads": 2368
+  },
+  "FlClash": {
+   "stars": 1,
+   "forks": 0,
+   "pushed": "2026-12-25T20:38:33Z",
+   "release": "v0.9.25",
+   "released": "2026-10-29T07:08:46Z",
+   "downloads": 684
   }
  },
  "orgs": {
-  "makriq-archive": {
+  "makriq-nix": {
    "publicRepos": 1
   },
   "makriq-org": {
    "publicRepos": 5
   },
-  "makriq-nix": {
+  "makriq-archive": {
    "publicRepos": 1
   },
   "makriq-fun": {
@@ -73,7 +73,7 @@
   }
  },
  "calendar": {
-  "total": 957,
+  "total": 960,
   "days": [
    {
     "date": "2025-12-21",
@@ -1922,8 +1922,13 @@
    },
    {
     "date": "2026-12-25",
-    "n": 1,
+    "n": 2,
     "wd": 5
+   },
+   {
+    "date": "2026-12-26",
+    "n": 2,
+    "wd": 6
    }
   ]
  }
