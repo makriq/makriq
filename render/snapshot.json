@@ -1,21 +1,21 @@
 {
- "at": "2026-12-26T10:01:33.729Z",
+ "at": "2026-12-27T10:19:04.815Z",
  "repos": {
+  "kobra-os": {
+   "stars": 1,
+   "forks": 0,
+   "pushed": "2026-12-26T11:39:17Z",
+   "release": null,
+   "released": null,
+   "downloads": 0
+  },
   "qwdtt": {
    "stars": 10,
    "forks": 1,
    "pushed": "2026-12-08T19:59:27Z",
    "release": "v1.5.1",
    "released": "2026-12-08T10:55:15Z",
-   "downloads": 996
-  },
-  "iris": {
-   "stars": 1,
-   "forks": 0,
-   "pushed": "2026-12-17T06:38:30Z",
-   "release": "v1.3.0",
-   "released": "2026-12-09T16:30:37Z",
-   "downloads": 21
+   "downloads": 1000
   },
   "vimium-c-screenshots": {
    "stars": 0,
@@ -25,13 +25,13 @@
    "released": null,
    "downloads": 0
   },
-  "kobra-os": {
+  "iris": {
    "stars": 1,
    "forks": 0,
-   "pushed": "2026-12-24T15:42:26Z",
-   "release": null,
-   "released": null,
-   "downloads": 0
+   "pushed": "2026-12-17T06:38:30Z",
+   "release": "v1.3.0",
+   "released": "2026-12-09T16:30:37Z",
+   "downloads": 21
   },
   "petrovich-assistant": {
    "stars": 1,
@@ -39,77 +39,42 @@
    "pushed": "2026-12-25T20:34:30Z",
    "release": "v0.4.5",
    "released": "2026-12-22T16:26:19Z",
-   "downloads": 140
-  },
-  "FlClashM": {
-   "stars": 32,
-   "forks": 0,
-   "pushed": "2026-12-26T09:40:56Z",
-   "release": "v1.0.0-pre3",
-   "released": "2026-11-23T14:01:17Z",
-   "downloads": 2368
+   "downloads": 141
   },
   "FlClash": {
    "stars": 1,
    "forks": 0,
-   "pushed": "2026-12-25T20:38:33Z",
-   "release": "v0.9.25",
-   "released": "2026-10-29T07:08:46Z",
-   "downloads": 684
+   "pushed": "2026-12-26T15:20:52Z",
+   "release": "v1.0.0-pre.1",
+   "released": "2026-12-26T15:51:10Z",
+   "downloads": 699
+  },
+  "FlClashM": {
+   "stars": 32,
+   "forks": 0,
+   "pushed": "2026-12-26T10:26:37Z",
+   "release": "v1.0.0-pre3",
+   "released": "2026-11-23T14:01:17Z",
+   "downloads": 2381
   }
  },
  "orgs": {
-  "makriq-nix": {
+  "makriq-fun": {
+   "publicRepos": 6
+  },
+  "makriq-archive": {
    "publicRepos": 1
   },
   "makriq-org": {
    "publicRepos": 5
   },
-  "makriq-archive": {
+  "makriq-nix": {
    "publicRepos": 1
-  },
-  "makriq-fun": {
-   "publicRepos": 6
   }
  },
  "calendar": {
-  "total": 960,
+  "total": 965,
   "days": [
-   {
-    "date": "2025-12-21",
-    "n": 0,
-    "wd": 0
-   },
-   {
-    "date": "2025-12-22",
-    "n": 0,
-    "wd": 1
-   },
-   {
-    "date": "2025-12-23",
-    "n": 0,
-    "wd": 2
-   },
-   {
-    "date": "2025-12-24",
-    "n": 0,
-    "wd": 3
-   },
-   {
-    "date": "2025-12-25",
-    "n": 0,
-    "wd": 4
-   },
-   {
-    "date": "2025-12-26",
-    "n": 0,
-    "wd": 5
-   },
-   {
-    "date": "2025-12-27",
-    "n": 0,
-    "wd": 6
-   },
    {
     "date": "2025-12-28",
     "n": 0,
@@ -1907,7 +1872,7 @@
    },
    {
     "date": "2026-12-22",
-    "n": 13,
+    "n": 16,
     "wd": 2
    },
    {
@@ -1927,8 +1892,13 @@
    },
    {
     "date": "2026-12-26",
-    "n": 2,
+    "n": 4,
     "wd": 6
+   },
+   {
+    "date": "2026-12-27",
+    "n": 0,
+    "wd": 0
    }
   ]
  }
