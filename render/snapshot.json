@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T10:46:59.839Z",
+ "at": "2026-12-31T10:58:19.673Z",
  "repos": {
   "qwdtt": {
    "stars": 10,
@@ -7,23 +7,7 @@
    "pushed": "2026-12-08T19:59:27Z",
    "release": "v1.5.1",
    "released": "2026-12-08T10:55:15Z",
-   "downloads": 1039
-  },
-  "iris": {
-   "stars": 1,
-   "forks": 0,
-   "pushed": "2026-12-29T07:59:57Z",
-   "release": "v1.4.0",
-   "released": "2026-12-28T20:52:45Z",
-   "downloads": 23
-  },
-  "petrovich-assistant": {
-   "stars": 1,
-   "forks": 0,
-   "pushed": "2026-12-30T08:03:45Z",
-   "release": "v0.4.5",
-   "released": "2026-12-22T16:26:19Z",
-   "downloads": 143
+   "downloads": 1051
   },
   "kobra-os": {
    "stars": 1,
@@ -32,6 +16,30 @@
    "release": null,
    "released": null,
    "downloads": 0
+  },
+  "iris": {
+   "stars": 1,
+   "forks": 0,
+   "pushed": "2026-12-31T08:44:38Z",
+   "release": "v1.5.0",
+   "released": "2026-12-30T13:18:09Z",
+   "downloads": 26
+  },
+  "vimium-c-screenshots": {
+   "stars": 0,
+   "forks": 0,
+   "pushed": "2026-12-14T05:53:55Z",
+   "release": null,
+   "released": null,
+   "downloads": 0
+  },
+  "petrovich-assistant": {
+   "stars": 1,
+   "forks": 0,
+   "pushed": "2026-12-31T08:11:18Z",
+   "release": "v0.4.5",
+   "released": "2026-12-22T16:26:19Z",
+   "downloads": 143
   },
   "FlClash": {
    "stars": 1,
@@ -47,15 +55,7 @@
    "pushed": "2026-12-29T17:46:29Z",
    "release": "v1.0.0-pre3",
    "released": "2026-11-23T14:01:17Z",
-   "downloads": 2430
-  },
-  "vimium-c-screenshots": {
-   "stars": 0,
-   "forks": 0,
-   "pushed": "2026-12-14T05:53:55Z",
-   "release": null,
-   "released": null,
-   "downloads": 0
+   "downloads": 2440
   }
  },
  "orgs": {
@@ -73,7 +73,7 @@
   }
  },
  "calendar": {
-  "total": 987,
+  "total": 992,
   "days": [
    {
     "date": "2025-12-28",
@@ -1907,13 +1907,18 @@
    },
    {
     "date": "2026-12-29",
-    "n": 13,
+    "n": 14,
     "wd": 2
    },
    {
     "date": "2026-12-30",
-    "n": 0,
+    "n": 3,
     "wd": 3
+   },
+   {
+    "date": "2026-12-31",
+    "n": 1,
+    "wd": 4
    }
   ]
  }
