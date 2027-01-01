@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T10:58:19.673Z",
+ "at": "2027-01-01T11:07:28.451Z",
  "repos": {
   "qwdtt": {
    "stars": 10,
@@ -7,15 +7,23 @@
    "pushed": "2026-12-08T19:59:27Z",
    "release": "v1.5.1",
    "released": "2026-12-08T10:55:15Z",
-   "downloads": 1051
+   "downloads": 1059
   },
   "kobra-os": {
    "stars": 1,
    "forks": 0,
-   "pushed": "2026-12-26T11:39:17Z",
+   "pushed": "2027-01-01T10:05:25Z",
    "release": null,
    "released": null,
    "downloads": 0
+  },
+  "petrovich-assistant": {
+   "stars": 1,
+   "forks": 0,
+   "pushed": "2026-12-31T08:11:18Z",
+   "release": "v0.4.5",
+   "released": "2026-12-22T16:26:19Z",
+   "downloads": 143
   },
   "iris": {
    "stars": 1,
@@ -33,13 +41,13 @@
    "released": null,
    "downloads": 0
   },
-  "petrovich-assistant": {
-   "stars": 1,
+  "FlClashM": {
+   "stars": 33,
    "forks": 0,
-   "pushed": "2026-12-31T08:11:18Z",
-   "release": "v0.4.5",
-   "released": "2026-12-22T16:26:19Z",
-   "downloads": 143
+   "pushed": "2026-12-31T21:26:01Z",
+   "release": "v1.0.0-pre3",
+   "released": "2026-11-23T14:01:17Z",
+   "downloads": 2455
   },
   "FlClash": {
    "stars": 1,
@@ -48,28 +56,20 @@
    "release": "v1.0.0-pre.1",
    "released": "2026-12-26T15:51:10Z",
    "downloads": 703
-  },
-  "FlClashM": {
-   "stars": 33,
-   "forks": 0,
-   "pushed": "2026-12-29T17:46:29Z",
-   "release": "v1.0.0-pre3",
-   "released": "2026-11-23T14:01:17Z",
-   "downloads": 2440
   }
  },
  "orgs": {
+  "makriq-nix": {
+   "publicRepos": 1
+  },
+  "makriq-archive": {
+   "publicRepos": 1
+  },
   "makriq-fun": {
    "publicRepos": 7
   },
   "makriq-org": {
    "publicRepos": 5
-  },
-  "makriq-archive": {
-   "publicRepos": 1
-  },
-  "makriq-nix": {
-   "publicRepos": 1
   }
  },
  "calendar": {
@@ -1919,6 +1919,11 @@
     "date": "2026-12-31",
     "n": 1,
     "wd": 4
+   },
+   {
+    "date": "2027-01-01",
+    "n": 0,
+    "wd": 5
    }
   ]
  }
